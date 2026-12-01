@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { LOG_LEVELS } from "@/constants";
+import { LOG_LEVEL_ENUM } from "@/constants";
 
-export const LogLevelSchema = z.enum(LOG_LEVELS);
+export const LogLevelSchema = z.enum(LOG_LEVEL_ENUM);
 export type LogLevel = z.infer<typeof LogLevelSchema>;

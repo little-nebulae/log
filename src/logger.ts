@@ -1,20 +1,20 @@
-import type { LOG_LEVEL } from "@/constants";
+import type { LOG_LEVEL_ENUM } from "@/constants";
 import type { Log } from "@/schemas/log";
 
 export abstract class Logger {
-  abstract [LOG_LEVEL.INFO]<TLog extends Log>(
+  abstract [LOG_LEVEL_ENUM.INFO]<TLog extends Log>(
     log: TLog,
     ...rest: unknown[]
   ): void;
-  abstract [LOG_LEVEL.WARN]<TLog extends Log>(
+  abstract [LOG_LEVEL_ENUM.WARN]<TLog extends Log>(
     log: TLog,
     ...rest: unknown[]
   ): void;
-  abstract [LOG_LEVEL.ERROR]<TLog extends Log>(
+  abstract [LOG_LEVEL_ENUM.ERROR]<TLog extends Log>(
     log: TLog,
     ...rest: unknown[]
   ): void;
-  abstract [LOG_LEVEL.FATAL]<TLog extends Log>(
+  abstract [LOG_LEVEL_ENUM.FATAL]<TLog extends Log>(
     log: TLog,
     ...rest: unknown[]
   ): void;

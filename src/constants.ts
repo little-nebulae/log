@@ -1,22 +1,16 @@
-export const LOG_LEVEL = {
+export const LOG_LEVEL_ENUM = {
   INFO: "info",
   WARN: "warn",
   ERROR: "error",
   FATAL: "fatal",
 } as const;
-export const LOG_LEVELS = [
-  LOG_LEVEL.INFO,
-  LOG_LEVEL.WARN,
-  LOG_LEVEL.ERROR,
-  LOG_LEVEL.FATAL,
-] as const;
 
-export const DEFAULT_MINIMUM_LOG_LEVEL = {
-  DEVELOPMENT: LOG_LEVEL.INFO,
-  PRODUCTION: LOG_LEVEL.WARN,
+export const DEFAULT_MINIMUM_LOG_LEVEL_ENUM = {
+  DEVELOPMENT: LOG_LEVEL_ENUM.INFO,
+  PRODUCTION: LOG_LEVEL_ENUM.WARN,
 } as const;
 
-export const DEFAULT_LOG_DIR_NAME = {
+export const DEFAULT_LOG_DIR_NAME_ENUM = {
   ROOT: "logs",
   MAIN: "main-thread",
   WORKER: "worker-threads",
