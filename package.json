@@ -49,9 +49,13 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.15.0",
+      "version": "12.23.0",
+      "onFail": "warn"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "26.14.0",
       "onFail": "warn"
     }
-  },
-  "packageManager": "pnpm@12.15.0"
+  }
 }
