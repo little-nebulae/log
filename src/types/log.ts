@@ -14,8 +14,8 @@ export interface LogContext {
   atWhen: string | number;
 }
 
-export interface Log extends OperationDetails {
+export interface Log<TLevel extends LogLevel> extends OperationDetails {
   id: LogId;
-  level: LogLevel;
+  level: TLevel;
   context: LogContext;
 }
