@@ -188,6 +188,9 @@ importers:
       '@arethetypeswrong/core':
         specifier: 0.18.5
         version: 0.18.5
+      '@little-nebulae/error':
+        specifier: 1.5.0
+        version: 1.5.0(type-fest@6.0.3)
       '@little-nebulae/result':
         specifier: 1.6.1
         version: 1.6.1(@little-nebulae/error@1.5.0(type-fest@6.0.3))(type-fest@6.0.3)
