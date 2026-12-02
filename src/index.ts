@@ -12,4 +12,4 @@ export * from "@/schemas/log/level";
 export * from "@/schemas/log/context";
 
 export * from "@/logger";
-export * from "@/utils";
+export * from "@/utils/compose-log-message";
