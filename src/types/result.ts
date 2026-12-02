@@ -11,3 +11,8 @@ export interface DetailedFailure<
 > extends Failure<TError> {
   details: OperationDetails;
 }
+
+export type DetailedResult<
+  TData,
+  TError extends BaseError<string, unknown, BaseErrorMeta>,
+> = DetailedSuccess<TData> | DetailedFailure<TError>;
