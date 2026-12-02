@@ -1,4 +1,5 @@
 export const LOG_LEVEL_ENUM = {
+  DEBUG: "debug",
   INFO: "info",
   WARN: "warn",
   ERROR: "error",
@@ -6,7 +7,7 @@ export const LOG_LEVEL_ENUM = {
 } as const;
 
 export const DEFAULT_MINIMUM_LOG_LEVEL_ENUM = {
-  DEVELOPMENT: LOG_LEVEL_ENUM.INFO,
+  DEVELOPMENT: LOG_LEVEL_ENUM.DEBUG,
   PRODUCTION: LOG_LEVEL_ENUM.WARN,
 } as const;
 
