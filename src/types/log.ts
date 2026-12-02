@@ -1,7 +1,11 @@
-import type { Tagged, ValueOf } from "type-fest";
+import type { JsonValue, Tagged, ValueOf } from "type-fest";
 
 import type { LOG_LEVEL_ENUM } from "@/constants";
-import type { OperationId } from "@/types/operation";
+import type {
+  OperationId,
+  SequentialOperations,
+  SequentialOperationsTuple,
+} from "@/types/operation";
 
 export type LogId = Tagged<OperationId, "LogId">;
 
@@ -17,4 +21,18 @@ export interface LogContext<
   didWhat: TDidWhat;
   inWhere?: TInWhere;
   atWhen: TAtWhen;
+}
+
+export interface Log<
+  TLevel extends LogLevel,
+  TContext extends LogContext,
+  TName extends string,
+  TSuccess extends boolean,
+  TInput extends JsonValue,
+  TOutput extends JsonValue,
+  TOperations extends SequentialOperationsTuple,
+> extends SequentialOperations<TName, TSuccess, TInput, TOutput, TOperations> {
+  id: LogId;
+  level: TLevel;
+  context: TContext;
 }

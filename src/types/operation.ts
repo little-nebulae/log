@@ -33,15 +33,17 @@ export interface ConcurrentOperations<
   operations: TOperations;
 }
 
+export type SequentialOperationsTuple = [
+  Operation | ConcurrentOperations,
+  ...(Operation | ConcurrentOperations)[],
+];
+
 export interface SequentialOperations<
   TName extends string,
   TSuccess extends boolean,
   TInput extends JsonValue,
   TOutput extends JsonValue,
-  TOperations extends [
-    Operation | ConcurrentOperations,
-    ...(Operation | ConcurrentOperations)[],
-  ],
+  TOperations extends SequentialOperationsTuple,
 > extends Operation<TName, TSuccess, TInput, TOutput> {
   operations: TOperations;
 }
