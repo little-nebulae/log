@@ -8,7 +8,7 @@ export interface OperationPerformance {
   duration: number;
 }
 
-export interface Operation<
+export interface OperationDetails<
   TName extends string = string,
   TSuccess extends boolean = boolean,
   TInput extends JsonValue = JsonValue,
@@ -23,27 +23,30 @@ export interface Operation<
   perf: OperationPerformance;
 }
 
-export interface ConcurrentOperations<
+export interface ConcurrentOperationsDetails<
   TName extends string = string,
   TSuccess extends boolean = boolean,
   TInput extends JsonValue = JsonValue,
   TOutput extends JsonValue = JsonValue,
-  TOperations extends [Operation, ...Operation[]] = [Operation, ...Operation[]],
-> extends Operation<TName, TSuccess, TInput, TOutput> {
+  TOperations extends [OperationDetails, ...OperationDetails[]] = [
+    OperationDetails,
+    ...OperationDetails[],
+  ],
+> extends OperationDetails<TName, TSuccess, TInput, TOutput> {
   operations: TOperations;
 }
 
 export type SequentialOperationsTuple = [
-  Operation | ConcurrentOperations,
-  ...(Operation | ConcurrentOperations)[],
+  OperationDetails | ConcurrentOperationsDetails,
+  ...(OperationDetails | ConcurrentOperationsDetails)[],
 ];
 
-export interface SequentialOperations<
+export interface SequentialOperationsDetails<
   TName extends string,
   TSuccess extends boolean,
   TInput extends JsonValue,
   TOutput extends JsonValue,
   TOperations extends SequentialOperationsTuple,
-> extends Operation<TName, TSuccess, TInput, TOutput> {
+> extends OperationDetails<TName, TSuccess, TInput, TOutput> {
   operations: TOperations;
 }

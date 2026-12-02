@@ -3,7 +3,7 @@ import type { JsonValue, Tagged, ValueOf } from "type-fest";
 import type { LOG_LEVEL_ENUM } from "@/constants";
 import type {
   OperationId,
-  SequentialOperations,
+  SequentialOperationsDetails,
   SequentialOperationsTuple,
 } from "@/types/operation";
 
@@ -31,7 +31,13 @@ export interface Log<
   TInput extends JsonValue,
   TOutput extends JsonValue,
   TOperations extends SequentialOperationsTuple,
-> extends SequentialOperations<TName, TSuccess, TInput, TOutput, TOperations> {
+> extends SequentialOperationsDetails<
+  TName,
+  TSuccess,
+  TInput,
+  TOutput,
+  TOperations
+> {
   id: LogId;
   level: TLevel;
   context: TContext;
