@@ -16,3 +16,7 @@ export type DetailedResult<
   TData,
   TError extends BaseError<string, unknown, BaseErrorMeta>,
 > = DetailedSuccess<TData> | DetailedFailure<TError>;
+export type DetailedAsyncResult<
+  TData,
+  TError extends BaseError<string, unknown, BaseErrorMeta>,
+> = Promise<DetailedResult<TData, TError>>;
