@@ -24,11 +24,24 @@ export interface Operation<
 }
 
 export interface ConcurrentOperations<
+  TName extends string = string,
+  TSuccess extends boolean = boolean,
+  TInput extends JsonValue = JsonValue,
+  TOutput extends JsonValue = JsonValue,
+  TOperations extends [Operation, ...Operation[]] = [Operation, ...Operation[]],
+> extends Operation<TName, TSuccess, TInput, TOutput> {
+  operations: TOperations;
+}
+
+export interface SequentialOperations<
   TName extends string,
   TSuccess extends boolean,
   TInput extends JsonValue,
   TOutput extends JsonValue,
-  TOperations extends [Operation, ...Operation[]],
+  TOperations extends [
+    Operation | ConcurrentOperations,
+    ...(Operation | ConcurrentOperations)[],
+  ],
 > extends Operation<TName, TSuccess, TInput, TOutput> {
   operations: TOperations;
 }
