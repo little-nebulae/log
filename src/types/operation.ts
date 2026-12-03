@@ -8,11 +8,15 @@ export interface OperationPerformance {
   duration: number;
 }
 
-export interface OperationDetails {
+export type OperationStatus = "succeeded" | "failed";
+
+export interface OperationDetails<
+  TStatus extends OperationStatus = OperationStatus,
+> {
   id: OperationId;
   name: string;
   source: string;
-  success: boolean;
+  status: TStatus;
   input: JsonValue;
   output: JsonValue;
   perf?: OperationPerformance;
