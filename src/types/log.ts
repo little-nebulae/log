@@ -16,7 +16,7 @@ export interface LogContext {
 
 export interface Log<TLevel extends LogLevel> extends Except<
   OperationDetails,
-  "status"
+  "id" | "status"
 > {
   id: LogId;
   level: TLevel;
