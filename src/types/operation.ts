@@ -1,4 +1,4 @@
-import type { JsonValue, Tagged } from "type-fest";
+import type { Tagged } from "type-fest";
 
 export type OperationId = Tagged<string, "OperationId">;
 
@@ -17,8 +17,8 @@ export interface OperationDetails<
   name: string;
   source: string;
   status: TStatus;
-  input: JsonValue;
-  output: JsonValue;
+  input: unknown;
+  output: unknown;
   perf?: OperationPerformance;
   children?: {
     type: "sequential" | "concurrent";
