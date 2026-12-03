@@ -1,9 +1,9 @@
 import type { Except, Tagged, ValueOf } from "type-fest";
 
 import type { LOG_LEVEL_ENUM } from "@/constants";
-import type { OperationDetails, OperationId } from "@/types/operation";
+import type { OperationDetails } from "@/types/operation";
 
-export type LogId = Tagged<OperationId, "LogId">;
+export type LogId = Tagged<string, "LogId">;
 
 export type LogLevel = ValueOf<typeof LOG_LEVEL_ENUM>;
 
