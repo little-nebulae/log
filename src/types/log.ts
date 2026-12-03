@@ -1,4 +1,4 @@
-import type { Tagged, ValueOf } from "type-fest";
+import type { Except, Tagged, ValueOf } from "type-fest";
 
 import type { LOG_LEVEL_ENUM } from "@/constants";
 import type { OperationDetails, OperationId } from "@/types/operation";
@@ -14,7 +14,10 @@ export interface LogContext {
   atWhen: string | number;
 }
 
-export interface Log<TLevel extends LogLevel> extends OperationDetails {
+export interface Log<TLevel extends LogLevel> extends Except<
+  OperationDetails,
+  "status"
+> {
   id: LogId;
   level: TLevel;
   context: LogContext;
