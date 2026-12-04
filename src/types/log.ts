@@ -1,7 +1,11 @@
+import type { ExcludeFrom } from "@little-nebulae/utility-types";
 import type { Except, Tagged, ValueOf } from "type-fest";
 
 import type { LOG_LEVEL_ENUM } from "@/constants";
-import type { OperationDetails } from "@/types/operation";
+import type {
+  OperationDetails,
+  UnshareableOperationDetails,
+} from "@/types/operation";
 
 export type LogId = Tagged<string, "LogId">;
 
@@ -20,6 +24,10 @@ export interface LogDetails extends Except<OperationDetails, "id" | "status"> {
   context: LogContext;
 }
 
+export type UnshareableLogDetails =
+  | ExcludeFrom<UnshareableOperationDetails, "status">
+  | "level";
+
 export type ShareableLogDetails = Partial<
-  Pick<LogDetails, "id" | "level" | "context" | "name" | "source" | "input">
+  Except<LogDetails, UnshareableLogDetails>
 >;
