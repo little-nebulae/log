@@ -19,3 +19,7 @@ export interface LogDetails extends Except<OperationDetails, "id" | "status"> {
   level: LogLevel;
   context: LogContext;
 }
+
+export type ShareableLogDetails = Partial<
+  Pick<LogDetails, "id" | "level" | "context" | "name" | "source" | "input">
+>;
