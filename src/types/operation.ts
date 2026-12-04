@@ -1,5 +1,5 @@
 import type { ExtractFrom } from "@little-nebulae/utility-types";
-import type { Tagged } from "type-fest";
+import type { Except, Tagged } from "type-fest";
 
 export type OperationId = Tagged<string, "OperationId">;
 
@@ -35,5 +35,5 @@ export type UnshareableOperationDetails = ExtractFrom<
 >;
 
 export type ShareableOperationDetails = Partial<
-  Pick<OperationDetails, "id" | "name" | "source" | "input">
+  Except<OperationDetails, UnshareableOperationDetails>
 >;
