@@ -20,8 +20,10 @@ export interface OperationDetails<
   input: unknown;
   output: unknown;
   perf?: OperationPerformance;
-  children?: {
-    type: "sequential" | "concurrent";
-    list: OperationDetails[];
-  };
+  children?:
+    | { type: "single"; details: OperationDetails }
+    | {
+        type: "sequential" | "concurrent";
+        details: OperationDetails[];
+      };
 }
