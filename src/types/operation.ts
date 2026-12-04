@@ -1,3 +1,4 @@
+import type { ExtractFrom } from "@little-nebulae/utility-types";
 import type { Tagged } from "type-fest";
 
 export type OperationId = Tagged<string, "OperationId">;
@@ -27,6 +28,11 @@ export interface OperationDetails<
         details: OperationDetails[];
       };
 }
+
+export type UnshareableOperationDetails = ExtractFrom<
+  keyof OperationDetails,
+  "output" | "status" | "perf" | "children"
+>;
 
 export type ShareableOperationDetails = Partial<
   Pick<OperationDetails, "id" | "name" | "source" | "input">
