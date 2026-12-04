@@ -17,9 +17,9 @@ export interface OperationDetails<
   id: OperationId;
   name: string;
   source: string;
-  status: TStatus;
   input: unknown;
   output: unknown;
+  status: TStatus;
   perf?: OperationPerformance;
   children?:
     | { type: "single"; details: OperationDetails }
