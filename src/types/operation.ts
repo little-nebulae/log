@@ -27,3 +27,7 @@ export interface OperationDetails<
         details: OperationDetails[];
       };
 }
+
+export type ShareableOperationDetails = Partial<
+  Pick<OperationDetails, "id" | "name" | "source" | "input">
+>;
