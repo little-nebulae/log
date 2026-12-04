@@ -12,13 +12,15 @@ export interface OperationPerformance {
 export type OperationStatus = "succeeded" | "failed";
 
 export interface OperationDetails<
+  TInput = unknown,
+  TOutput = unknown,
   TStatus extends OperationStatus = OperationStatus,
 > {
   id: OperationId;
   name: string;
   source: string;
-  input: unknown;
-  output: unknown;
+  input: TInput;
+  output: TOutput;
   status: TStatus;
   perf?: OperationPerformance;
   children?:
@@ -34,6 +36,6 @@ export type UnshareableOperationDetails = ExtractFrom<
   "output" | "status" | "perf" | "children"
 >;
 
-export type ShareableOperationDetails = Partial<
-  Except<OperationDetails, UnshareableOperationDetails>
+export type ShareableOperationDetails<TInput = unknown> = Partial<
+  Except<OperationDetails<TInput>, UnshareableOperationDetails>
 >;

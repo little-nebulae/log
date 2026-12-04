@@ -18,7 +18,10 @@ export interface LogContext {
   atWhen: string | number;
 }
 
-export interface LogDetails extends Except<OperationDetails, "id" | "status"> {
+export interface LogDetails<TInput = unknown, TOutput = unknown> extends Except<
+  OperationDetails<TInput, TOutput>,
+  "id" | "status"
+> {
   id: LogId;
   level: LogLevel;
   context: LogContext;
@@ -28,6 +31,6 @@ export type UnshareableLogDetails =
   | ExcludeFrom<UnshareableOperationDetails, "status">
   | "level";
 
-export type ShareableLogDetails = Partial<
-  Except<LogDetails, UnshareableLogDetails>
+export type ShareableLogDetails<TInput = unknown> = Partial<
+  Except<LogDetails<TInput>, UnshareableLogDetails>
 >;
